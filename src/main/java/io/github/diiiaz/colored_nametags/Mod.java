@@ -1,5 +1,6 @@
 package io.github.diiiaz.colored_nametags;
 
+import io.github.diiiaz.colored_nametags.recipe.ModSpecialRecipes;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.block.cauldron.CauldronBehavior;
 import net.minecraft.item.Item;
@@ -17,5 +18,8 @@ public class Mod implements ModInitializer {
 	public void onInitialize() {
 		Map<Item, CauldronBehavior> map = CauldronBehavior.WATER_CAULDRON_BEHAVIOR.map();
 		map.put(Items.NAME_TAG, CauldronBehavior.CLEAN_DYEABLE_ITEM);
+
+        ModSpecialRecipes.register();
+
 	}
 }
