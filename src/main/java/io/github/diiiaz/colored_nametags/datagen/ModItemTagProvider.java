@@ -19,6 +19,6 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 	
 	@Override
 	protected void configure(RegistryWrapper.WrapperLookup arg) {
-		getOrCreateTagBuilder(ItemTags.DYEABLE).add(Items.NAME_TAG);
+		valueLookupBuilder(ItemTags.DYEABLE).add(Items.NAME_TAG);
 	}
 }
