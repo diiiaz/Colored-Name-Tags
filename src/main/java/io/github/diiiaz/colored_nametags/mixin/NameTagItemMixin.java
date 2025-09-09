@@ -22,51 +22,57 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Objects;
 
-import static io.github.diiiaz.colored_nametags.NameTagColorProvider.DEFAULT_NAME_COLOR;
-
 @Mixin(NameTagItem.class)
 public class NameTagItemMixin extends Item {
-
-    public NameTagItemMixin(Settings settings) {
-        super(settings);
-    }
-
-    @Inject(method = "useOnEntity", at = @At("HEAD"), cancellable = true)
-    private void useOnEntity(ItemStack stack, PlayerEntity user, LivingEntity entity, Hand hand, CallbackInfoReturnable<ActionResult> cir) {
-        if (!(entity instanceof PlayerEntity)) {
-            if (!user.getWorld().isClient && entity.isAlive()) {
-
-                entity.setCustomName(getNewName(stack, entity));
-
-                if (entity instanceof MobEntity) {
-                    ((MobEntity) entity).setPersistent();
-                }
-                stack.decrement(1);
-            }
-            cir.setReturnValue(ActionResult.SUCCESS);
-            cir.cancel();
-            return;
-        }
-        cir.setReturnValue(ActionResult.PASS);
-        cir.cancel();
-    }
-
-    @Unique
-    private MutableText getNewName(ItemStack stack, LivingEntity entity) {
-        int color = ColorHelper.fullAlpha(DyedColorComponent.getColor(stack, DEFAULT_NAME_COLOR));
-        Style style = Style.EMPTY.withColor(color);
-
-        String nameText;
-        if (stack.get(DataComponentTypes.CUSTOM_NAME) != null) {
-            nameText = stack.getName().getString();
-        } else {
-            if (entity.hasCustomName()) {
-                nameText = Objects.requireNonNull(entity.getCustomName()).getString();
-            } else {
-                nameText = entity.getName().getString();
-            }
-        }
-        return Text.literal(nameText).setStyle(style);
-    }
-
+	
+	public NameTagItemMixin(Settings settings) {
+		super(settings);
+	}
+	
+	@Inject(method = "useOnEntity", at = @At("HEAD"), cancellable = true)
+	private void useOnEntity(
+			ItemStack stack,
+			PlayerEntity user,
+			LivingEntity entity,
+			Hand hand,
+			CallbackInfoReturnable<ActionResult> cir
+	                        ) {
+		if (!(entity instanceof PlayerEntity)) {
+			if (!user.getWorld().isClient && entity.isAlive()) {
+				
+				entity.setCustomName(getNewName(stack, entity));
+				
+				if (entity instanceof MobEntity) {
+					((MobEntity) entity).setPersistent();
+				}
+				stack.decrement(1);
+			}
+			cir.setReturnValue(ActionResult.SUCCESS);
+			cir.cancel();
+			return;
+		}
+		cir.setReturnValue(ActionResult.PASS);
+		cir.cancel();
+	}
+	
+	@Unique
+	private MutableText getNewName(ItemStack stack, LivingEntity entity) {
+		int color = ColorHelper.fullAlpha(DyedColorComponent.getColor(stack, ColorHelper.getArgb(255, 255, 255, 255)));
+		Style style = Style.EMPTY.withColor(color);
+		
+		String nameText;
+		if (stack.get(DataComponentTypes.CUSTOM_NAME) != null) {
+			nameText = stack.getName().getString();
+		}
+		else {
+			if (entity.hasCustomName()) {
+				nameText = Objects.requireNonNull(entity.getCustomName()).getString();
+			}
+			else {
+				nameText = entity.getName().getString();
+			}
+		}
+		return Text.literal(nameText).setStyle(style);
+	}
+	
 }

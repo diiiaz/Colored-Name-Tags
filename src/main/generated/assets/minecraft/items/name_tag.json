@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/name_tag",
+    "tints": [
+      {
+        "type": "minecraft:dye",
+        "default": -1652852
+      }
+    ]
+  }
+}
