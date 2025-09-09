@@ -8,7 +8,9 @@
 		"Diiiaz"
 	],
 	"contact": {
-		"sources": ""
+      "homepage": "https://modrinth.com/project/3Qe73Kcj",
+      "sources": "https://github.com/diiiaz/Colored-Name-Tags",
+      "issues": "https://github.com/diiiaz/Colored-Name-Tags/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/colored-nametags/icon.png",
@@ -29,7 +31,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.17.2",
-		"minecraft": "~1.21.1",
+		"minecraft": "~1.21.2",
 		"java": ">=21",
 		"fabric-api": "*"
 	},

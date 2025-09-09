@@ -43,7 +43,7 @@ public class NameTagItemMixin extends Item {
                 }
                 stack.decrement(1);
             }
-            cir.setReturnValue(ActionResult.success(user.getWorld().isClient));
+            cir.setReturnValue(ActionResult.SUCCESS);
             cir.cancel();
             return;
         }
@@ -53,7 +53,7 @@ public class NameTagItemMixin extends Item {
 
     @Unique
     private MutableText getNewName(ItemStack stack, LivingEntity entity) {
-        int color = ColorHelper.Argb.fullAlpha(DyedColorComponent.getColor(stack, DEFAULT_NAME_COLOR));
+        int color = ColorHelper.fullAlpha(DyedColorComponent.getColor(stack, DEFAULT_NAME_COLOR));
         Style style = Style.EMPTY.withColor(color);
 
         String nameText;

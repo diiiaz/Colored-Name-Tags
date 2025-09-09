@@ -24,7 +24,7 @@ public class NameTagDyeRecipe extends SpecialCraftingRecipe {
         ItemStack itemStack = ItemStack.EMPTY;
         List<ItemStack> list = Lists.newArrayList();
 
-        for (int i = 0; i < craftingRecipeInput.getSize(); i++) {
+        for (int i = 0; i < craftingRecipeInput.size(); i++) {
             ItemStack itemStack2 = craftingRecipeInput.getStackInSlot(i);
             if (!itemStack2.isEmpty()) {
                 if (itemStack2.isIn(ItemTags.DYEABLE)) {
@@ -50,7 +50,7 @@ public class NameTagDyeRecipe extends SpecialCraftingRecipe {
         List<DyeItem> list = Lists.newArrayList();
         ItemStack itemStack = ItemStack.EMPTY;
 
-        for (int i = 0; i < craftingRecipeInput.getSize(); i++) {
+        for (int i = 0; i < craftingRecipeInput.size(); i++) {
             ItemStack itemStack2 = craftingRecipeInput.getStackInSlot(i);
             if (!itemStack2.isEmpty()) {
                 if (itemStack2.isIn(ItemTags.DYEABLE)) {
@@ -71,14 +71,9 @@ public class NameTagDyeRecipe extends SpecialCraftingRecipe {
 
         return !itemStack.isEmpty() && !list.isEmpty() ? DyedColorComponent.setColor(itemStack, list) : ItemStack.EMPTY;
     }
-
+    
     @Override
-    public boolean fits(int width, int height) {
-        return width * height >= 2;
-    }
-
-    @Override
-    public RecipeSerializer<?> getSerializer() {
+    public RecipeSerializer<? extends SpecialCraftingRecipe> getSerializer() {
         return ModSpecialRecipes.NAME_TAG_DYE;
     }
 }

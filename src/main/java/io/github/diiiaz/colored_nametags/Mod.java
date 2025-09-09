@@ -17,7 +17,7 @@ public class Mod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		Map<Item, CauldronBehavior> map = CauldronBehavior.WATER_CAULDRON_BEHAVIOR.map();
-		map.put(Items.NAME_TAG, CauldronBehavior.CLEAN_DYEABLE_ITEM);
+		map.put(Items.NAME_TAG, ModCauldronBehaviour::cleanNameTag);
 
         ModSpecialRecipes.register();
 
